@@ -67,7 +67,10 @@
     @media (max-width: 700px) {
       .site-layout { padding: 25px 27px 40px; }
       .side-nav { padding: 0 0 16px; }
-      .side-nav nav > a { display: none; }
+      .side-nav nav > a:not(.scientific-computing-link) { display: none; }
+      .side-nav nav { flex-direction: column; gap: 12px; }
+      .side-nav nav > .scientific-computing-link { padding: 8px 0 0; }
+      .scientific-computing-link .nav-meta { display: none; }
       .project-gateway-title { padding: 0 0 10px; }
       .project-gateway-title br { display: none; }
       .shell { padding: 0; }
@@ -91,7 +94,7 @@
           <a class="project-gateway-link" href="projects/ready-mix/">Ready-Mix Delivery Routing &amp; Scheduling</a>
         </section>
         <a href="#teaching"><span class="gateway-title">UIC<br>Teaching <span class="link-arrow">↗</span></span><span class="nav-meta">2025–2026</span></a>
-        <a href="#scientific-computing"><span class="gateway-title">Numerical Scientific Computing <span class="link-arrow">↗</span></span><span class="nav-meta">2010–2013<br>PhD &amp; Postdoctoral Work</span></a>
+        <a class="scientific-computing-link" href="scientific-computing/"><span class="gateway-title">Numerical Scientific Computing <span class="link-arrow" aria-hidden="true">↗</span></span><span class="nav-meta">2010–2013<br>PhD &amp; Postdoctoral Work</span></a>
       </nav>
     </aside>
     <div class="shell">
