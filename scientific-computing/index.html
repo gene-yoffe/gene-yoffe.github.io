@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Genady Yoffe’s scientific computing papers on polynomial homotopy continuation, multicore path tracking, and extended-precision GPU algorithms.">
+  <link rel="canonical" href="https://gene-yoffe.github.io/scientific-computing/">
+  <title>Numerical Scientific Computing | Gene Yoffe</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182b35;
+      --muted: #52626c;
+      --accent: #185b70;
+      --line: #dce2e1;
+      --paper: #f7f7f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 0 clamp(20px, 6vw, 76px);
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .site-header, footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      padding: 24px 0;
+    }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header a { font-weight: 650; }
+    .wordmark { color: var(--ink); text-decoration: none; letter-spacing: -.025em; }
+    .hero { padding: clamp(44px, 8vw, 90px) 0 clamp(36px, 6vw, 64px); }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+    h1 {
+      max-width: 15ch;
+      margin: 0 0 20px;
+      font-size: clamp(2.55rem, 7.5vw, 5.35rem);
+      letter-spacing: -.06em;
+    }
+    h2 { margin: 0 0 16px; font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.035em; }
+    h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.95rem); letter-spacing: -.02em; }
+    p { margin: 0 0 12px; }
+    .lead { max-width: 65ch; font-size: clamp(1.125rem, 2.4vw, 1.35rem); }
+    section { padding: clamp(26px, 5vw, 44px) 0; border-top: 1px solid var(--line); }
+    .papers { list-style: none; margin: 0; padding: 0; }
+    .paper, .dissertation {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: 8px clamp(12px, 4vw, 44px);
+    }
+    .paper { padding: 24px 0; }
+    .paper + .paper { border-top: 1px solid var(--line); }
+    .paper:last-child { padding-bottom: 0; }
+    .year { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metadata { color: var(--muted); font-size: .9rem; }
+    .summary { max-width: 68ch; }
+    .links { display: flex; gap: 6px 20px; flex-wrap: wrap; margin: 0; font-size: .9rem; font-weight: 650; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    @media (max-width: 540px) {
+      .paper, .dissertation { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../">Gene Yoffe</a>
+    <a href="https://www.linkedin.com/in/gene-yoffe/">LinkedIn</a>
+  </header>
+
+  <main>
+    <header class="hero">
+      <h1>Numerical Scientific Computing</h1>
+      <p class="lead">In my research with Jan Verschelde at UIC, we used multicore CPUs and GPUs to offset the cost of extended-precision arithmetic when solving polynomial systems by homotopy continuation.</p>
+    </header>
+
+    <section aria-labelledby="papers">
+      <h2 id="papers">Papers</h2>
+      <ul class="papers" role="list">
+        <li class="paper">
+          <time class="year" datetime="2013">2013</time>
+          <div>
+            <h3 id="gpu-orthogonalization">Orthogonalization on a General Purpose Graphics Processing Unit with Double Double and Quad Double Arithmetic</h3>
+            <p class="metadata">Jan Verschelde and Genady Yoffe · IEEE PDSEC</p>
+            <p class="summary">We implemented modified Gram–Schmidt orthogonalization on an NVIDIA GPU to solve the least-squares systems that arise in Newton correction. In our experiments, the GPU speedup offset the cost of using one higher level of arithmetic precision.</p>
+            <p class="links">
+              <a href="https://doi.org/10.1109/IPDPSW.2013.189" aria-describedby="gpu-orthogonalization">IEEE proceedings</a>
+              <a href="https://homepages.math.uic.edu/~jan/GPUmgs_revised.pdf" aria-describedby="gpu-orthogonalization">Full text (PDF)</a>
+            </p>
+          </div>
+        </li>
+        <li class="paper">
+          <time class="year" datetime="2012">2012</time>
+          <div>
+            <h3 id="gpu-polynomials">Evaluating Polynomials in Several Variables and Their Derivatives on a GPU Computing Processor</h3>
+            <p class="metadata">Jan Verschelde and Genady Yoffe · IEEE PDSEC</p>
+            <p class="summary">We implemented CUDA algorithms to evaluate sparse multivariate polynomials and their derivatives in parallel. The goal was to reduce the cost of double-double arithmetic in the evaluation step of Newton’s method.</p>
+            <p class="links">
+              <a href="https://doi.org/10.1109/IPDPSW.2012.177" aria-describedby="gpu-polynomials">IEEE proceedings</a>
+              <a href="https://arxiv.org/abs/1201.0499" aria-describedby="gpu-polynomials">arXiv</a>
+            </p>
+          </div>
+        </li>
+        <li class="paper">
+          <time class="year" datetime="2011">2011</time>
+          <div>
+            <h3 id="quality-up">Quality Up in Polynomial Homotopy Continuation by Multithreaded Path Tracking</h3>
+            <p class="metadata">Jan Verschelde and Genady Yoffe · arXiv preprint</p>
+            <p class="summary">We studied how to use multiple CPU cores to track a single solution path at higher precision within roughly the same runtime.</p>
+            <p class="links"><a href="https://arxiv.org/abs/1109.0545" aria-describedby="quality-up">arXiv</a></p>
+          </div>
+        </li>
+        <li class="paper">
+          <time class="year" datetime="2010">2010</time>
+          <div>
+            <h3 id="multicore">Polynomial Homotopies on Multicore Workstations</h3>
+            <p class="metadata">Jan Verschelde and Genady Yoffe · ACM PASCO</p>
+            <p class="summary">We parallelized path tracking on multicore workstations and studied how threading polynomial evaluation and linear system solves could make higher-precision solutions practical.</p>
+            <p class="links">
+              <a href="https://doi.org/10.1145/1837210.1837230" aria-describedby="multicore">ACM proceedings</a>
+              <a href="https://homepages.math.uic.edu/~jan/mtphc.pdf" aria-describedby="multicore">Full text (PDF)</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="doctoral-dissertation">
+      <h2 id="doctoral-dissertation">Doctoral dissertation</h2>
+      <div class="dissertation">
+        <time class="year" datetime="2012">2012</time>
+        <div>
+          <h3>Using Parallelism to Compensate for Extended Precision in Path Tracking for Polynomial System Solving</h3>
+          <p class="metadata">Genady Yoffe · University of Illinois at Chicago · Adviser: Jan Verschelde</p>
+          <p class="links"><a href="https://homepages.math.uic.edu/~jan/Students/genady_thesis.pdf">Dissertation (PDF)</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a href="../">Back to homepage</a></footer>
+</body>
+</html>
