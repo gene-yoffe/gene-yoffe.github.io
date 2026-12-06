@@ -96,7 +96,6 @@
             <h3 id="gpu-orthogonalization">Orthogonalization on a General Purpose Graphics Processing Unit with Double Double and Quad Double Arithmetic</h3>
             <p class="metadata">Jan Verschelde and Genady Yoffe
               <span class="venue"><cite>2013 IEEE 27th International Symposium on Parallel &amp; Distributed Processing Workshops and PhD Forum</cite></span>
-              <span class="venue">Workshop on Parallel and Distributed Scientific and Engineering Computing · Cambridge, Massachusetts · 20–24 May 2013</span>
             </p>
             <p class="summary">We implemented modified Gram–Schmidt QR factorization on a GPU for the least-squares problems that arise in Newton correction. For 10,000 orthogonalizations of 32 × 32 matrices, quad-double arithmetic on a Tesla C2050 took 126 seconds, close to the 122 seconds for double-double arithmetic on one CPU core.</p>
             <p class="links">
@@ -111,7 +110,6 @@
             <h3 id="gpu-polynomials">Evaluating Polynomials in Several Variables and Their Derivatives on a GPU Computing Processor</h3>
             <p class="metadata">Jan Verschelde and Genady Yoffe
               <span class="venue"><cite>2012 IEEE 26th International Parallel and Distributed Processing Symposium Workshops &amp; PhD Forum</cite></span>
-              <span class="venue">Workshop on Parallel and Distributed Scientific and Engineering Computing · Shanghai, China · 21–25 May 2012</span>
             </p>
             <p class="summary">We split evaluation of a sparse polynomial system and its Jacobian across three CUDA kernels. The first precomputed factors shared by a monomial and its derivatives, the second evaluated the remaining products, and the third summed the terms. For a test system with 32 variables and 1,536 monomials, 100,000 evaluations took 21.8 seconds on a Tesla C2050 and 425.8 seconds on one Xeon X5690 core, a 19.6× speedup.</p>
             <p class="links">
@@ -125,7 +123,7 @@
           <time class="year" datetime="2011">2011</time>
           <div>
             <h3 id="quality-up">Quality Up in Polynomial Homotopy Continuation by Multithreaded Path Tracking</h3>
-            <p class="metadata">Jan Verschelde and Genady Yoffe · arXiv preprint 1109.0545 · 2 September 2011</p>
+            <p class="metadata">Jan Verschelde and Genady Yoffe · arXiv preprint 1109.0545</p>
             <p class="summary">We parallelized the Newton corrections used to track a single solution path, including polynomial evaluation and Gaussian elimination with pivoting. In a 40-variable benchmark, eight threads cut the time for 1,000 simulated Newton iterations from 40.8 seconds to 6.2 seconds.</p>
             <p class="links"><a href="https://arxiv.org/abs/1109.0545" aria-describedby="quality-up">arXiv</a></p>
           </div>
@@ -136,7 +134,6 @@
             <h3 id="multicore">Polynomial Homotopies on Multicore Workstations</h3>
             <p class="metadata">Jan Verschelde and Genady Yoffe
               <span class="venue"><cite>Proceedings of the 4th International Workshop on Parallel and Symbolic Computation (PASCO 2010)</cite></span>
-              <span class="venue">Grenoble, France · 21–23 July 2010</span>
             </p>
             <p class="summary">We gave PHCpack worker threads a shared queue so they could pick up another solution path as soon as they finished one. On the cyclic 7-roots benchmark, eight workers tracked 924 paths in 2.0 seconds, compared with 15.5 seconds for one worker.</p>
             <p class="links">
