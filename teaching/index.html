@@ -44,6 +44,11 @@
       border-top: 1px solid var(--line);
       scroll-margin-top: 16px;
     }
+    .assignments { list-style: none; margin: 24px 0 0; padding: 0; }
+    .assignments li + li { margin-top: 22px; }
+    .assignments a { font-weight: 600; }
+    .assignments p { margin-top: 4px; }
+    .file-type { color: var(--muted); font-size: .875rem; font-weight: 400; }
     footer { border-top: 1px solid var(--line); font-size: .875rem; }
   </style>
 </head>
@@ -54,11 +59,21 @@
   <main>
     <header class="hero">
       <h1>UIC Teaching</h1>
-      <p>Selected course materials are forthcoming.</p>
+      <p>Selected programming projects and course materials.</p>
     </header>
     <section id="mcs-160" aria-labelledby="mcs-160-title">
       <h2 id="mcs-160-title">MCS 160 · Introduction to Computer Science (Python)</h2>
       <p>Fall 2025</p>
+      <ul class="assignments">
+        <li>
+          <a href="mcs-160/Project1.pdf">Project 1: Travel Budget Planner</a> <span class="file-type">PDF · 9 pages</span>
+          <p>A Python project using conditionals and dictionaries to calculate travel costs from a user’s choices.</p>
+        </li>
+        <li>
+          <a href="mcs-160/Project2.pdf">Project 2: Trading Strategy Comparison</a> <span class="file-type">PDF · 12 pages</span>
+          <p>A Python project using functions and sample statistics to compare two trading strategies and assess statistical significance.</p>
+        </li>
+      </ul>
     </section>
     <section id="mcs-471" aria-labelledby="mcs-471-title">
       <h2 id="mcs-471-title">MCS 471 · Numerical Analysis</h2>
