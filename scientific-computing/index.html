@@ -56,7 +56,7 @@
     .lead { max-width: 65ch; font-size: clamp(1.125rem, 2.4vw, 1.35rem); }
     section { padding: clamp(26px, 5vw, 44px) 0; border-top: 1px solid var(--line); }
     .papers { list-style: none; margin: 0; padding: 0; }
-    .paper, .dissertation {
+    .paper {
       display: grid;
       grid-template-columns: 4rem minmax(0, 1fr);
       gap: 8px clamp(12px, 4vw, 44px);
@@ -71,7 +71,7 @@
     .links { display: flex; gap: 6px 20px; flex-wrap: wrap; margin: 0; font-size: .9rem; font-weight: 650; }
     footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     @media (max-width: 540px) {
-      .paper, .dissertation { grid-template-columns: minmax(0, 1fr); }
+      .paper { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -84,24 +84,35 @@
   <main>
     <header class="hero">
       <h1>Numerical Scientific Computing</h1>
-      <p class="lead">A system of polynomial equations can have many solutions. One way to find them is to start with simpler equations whose solutions are known, then gradually change those equations into the ones we want to solve, following the solutions as they move. This is called homotopy continuation. At UIC, Jan Verschelde and I used multicore CPUs and GPUs to make it practical to keep more digits during these calculations.</p>
+      <p class="lead">Polynomial homotopy continuation (PHC) is a way to solve a system of polynomial equations by starting with a simpler system whose solutions are known. As we gradually change the starting equations into the ones we want to solve, we follow each solution as it moves. Each solution traces a path. My doctoral adviser, <a href="https://homepages.math.uic.edu/~jan/">Jan Verschelde</a>, developed <a href="https://homepages.math.uic.edu/~jan/PHCpack/phcpack.html">PHCpack</a>, a solver that could track several independent paths in parallel on different CPU cores.</p>
+      <p class="lead">My research began with a question. Could several cores work together to track <em>one</em> solution path faster? On some paths, particularly for systems of higher degree, standard precision can become insufficient to follow the solution accurately. Higher precision lets the tracker continue, but it makes each calculation more expensive. I developed a multithreaded CPU tracker to share that work across cores. My later work explored how to carry out two stages of the calculation on a GPU.</p>
     </header>
 
     <section aria-labelledby="papers">
-      <h2 id="papers">Papers</h2>
+      <h2 id="papers">Papers and dissertation</h2>
       <ul class="papers" role="list">
         <li class="paper">
-          <time class="year" datetime="2013">2013</time>
+          <time class="year" datetime="2010">2010</time>
           <div>
-            <h3 id="gpu-orthogonalization">Orthogonalization on a General Purpose Graphics Processing Unit with Double Double and Quad Double Arithmetic</h3>
+            <h3 id="multicore">Polynomial Homotopies on Multicore Workstations</h3>
             <p class="metadata">Jan Verschelde and Genady Yoffe
-              <span class="venue"><cite>2013 IEEE 27th International Symposium on Parallel &amp; Distributed Processing Workshops and PhD Forum</cite></span>
+              <span class="venue"><cite>Proceedings of the 4th International Workshop on Parallel and Symbolic Computation (PASCO 2010)</cite></span>
             </p>
-            <p class="summary">We followed up on the 2012 GPU paper by moving the next step of the calculation onto the GPU as well. Each step along a solution path requires solving a system of linear equations. We implemented that calculation using modified Gram–Schmidt, so the data could stay on the GPU and the solver could use higher-precision arithmetic.</p>
+            <p class="summary">Tracking a single solution path in polynomial homotopy continuation can require thousands of Newton corrections. The tracker uses the solution of each intermediate system to predict a solution of the next. Refining that prediction can take several Newton corrections, each starting from the result of the previous one. Even within a correction, the stages run in sequence. First we evaluate the polynomials and their derivatives. Then we use Gaussian elimination with pivoting and back substitution to calculate the update. To speed up one path, I had to find calculations that several cores could carry out independently within each stage.</p>
+            <p class="summary">I designed and implemented multithreaded C prototypes for all three stages. For each routine, I worked out how to divide the extended-precision calculations among cores and how far each thread could proceed before it needed another thread’s result. Checking after every arithmetic operation could cost more time than parallel execution saved. I designed the synchronization routines so the same worker threads could stay on their cores throughout tracking. In this paper, I tested the components separately and showed that each stage ran faster on multiple cores.</p>
             <p class="links">
-              <a href="https://doi.org/10.1109/IPDPSW.2013.189" aria-describedby="gpu-orthogonalization">IEEE paper</a>
-              <a href="https://homepages.math.uic.edu/~jan/GPUmgs_revised.pdf" aria-describedby="gpu-orthogonalization">Full text (PDF)</a>
+              <a href="https://doi.org/10.1145/1837210.1837230" aria-describedby="multicore">PASCO paper</a>
+              <a href="https://homepages.math.uic.edu/~jan/mtphc.pdf" aria-describedby="multicore">Full text (PDF)</a>
             </p>
+          </div>
+        </li>
+        <li class="paper">
+          <time class="year" datetime="2011">2011</time>
+          <div>
+            <h3 id="quality-up">Quality Up in Polynomial Homotopy Continuation by Multithreaded Path Tracking</h3>
+            <p class="metadata">Jan Verschelde and Genady Yoffe · arXiv preprint 1109.0545</p>
+            <p class="summary">I integrated the C routines from the PASCO paper into a complete multithreaded tracker for a single path. The same team of threads worked through successive Newton corrections as the solution moved from one intermediate system to the next. With the full tracker in place, I could measure how much of the cost of higher precision the additional cores could recover over an entire path.</p>
+            <p class="links"><a href="https://arxiv.org/abs/1109.0545" aria-describedby="quality-up">arXiv</a></p>
           </div>
         </li>
         <li class="paper">
@@ -111,7 +122,7 @@
             <p class="metadata">Jan Verschelde and Genady Yoffe
               <span class="venue"><cite>2012 IEEE 26th International Parallel and Distributed Processing Symposium Workshops &amp; PhD Forum</cite></span>
             </p>
-            <p class="summary">At each step along a solution path, we need to evaluate the equations and calculate how their values change as the variables move. We wrote CUDA code that computes the polynomial values and their derivatives together, reusing products shared by both calculations.</p>
+            <p class="summary">Our first GPU paper focused on the start of a Newton correction. We wrote CUDA code to evaluate the polynomials and their first derivatives, which form a matrix called the Jacobian. Because a polynomial and its derivatives share many of the same products, the GPU could compute those products once and reuse them.</p>
             <p class="links">
               <a href="https://doi.org/10.1109/IPDPSW.2012.177" aria-describedby="gpu-polynomials">IEEE paper</a>
               <a href="https://doi.org/10.1109/IPDPSW20561.2012" aria-describedby="gpu-polynomials">Full proceedings</a>
@@ -120,43 +131,31 @@
           </div>
         </li>
         <li class="paper">
-          <time class="year" datetime="2011">2011</time>
+          <time class="year" datetime="2012">2012</time>
           <div>
-            <h3 id="quality-up">Quality Up in Polynomial Homotopy Continuation by Multithreaded Path Tracking</h3>
-            <p class="metadata">Jan Verschelde and Genady Yoffe · arXiv preprint 1109.0545</p>
-            <p class="summary">We used multiple CPU cores to follow a single solution path. The cores shared the work at each step, from evaluating the equations to solving the linear system that corrects the current approximation. The aim was to make higher-precision arithmetic practical within the same time budget.</p>
-            <p class="links"><a href="https://arxiv.org/abs/1109.0545" aria-describedby="quality-up">arXiv</a></p>
+            <h3 id="doctoral-dissertation">Using Parallelism to Compensate for Extended Precision in Path Tracking for Polynomial System Solving</h3>
+            <p class="metadata">Doctoral dissertation · Genady Yoffe · University of Illinois at Chicago · Adviser: Jan Verschelde</p>
+            <p class="summary">The dissertation brings together the work from the 2010 PASCO paper, the 2011 preprint, and the 2012 GPU polynomial evaluation paper. The GPU orthogonalization work followed in 2013.</p>
+            <p class="links"><a href="https://homepages.math.uic.edu/~jan/Students/genady_thesis.pdf">Dissertation (PDF)</a></p>
           </div>
         </li>
         <li class="paper">
-          <time class="year" datetime="2010">2010</time>
+          <time class="year" datetime="2013">2013</time>
           <div>
-            <h3 id="multicore">Polynomial Homotopies on Multicore Workstations</h3>
+            <h3 id="gpu-orthogonalization">Orthogonalization on a General Purpose Graphics Processing Unit with Double Double and Quad Double Arithmetic</h3>
             <p class="metadata">Jan Verschelde and Genady Yoffe
-              <span class="venue"><cite>Proceedings of the 4th International Workshop on Parallel and Symbolic Computation (PASCO 2010)</cite></span>
+              <span class="venue"><cite>2013 IEEE 27th International Symposium on Parallel &amp; Distributed Processing Workshops and PhD Forum</cite></span>
             </p>
-            <p class="summary">To find several solutions, we can follow several paths at once. Some paths take much longer than others, so we gave the worker threads in PHCpack, our polynomial solver, a shared queue. Each worker picked up the next available path as soon as it finished its current one.</p>
+            <p class="summary">We next addressed the linear system that determines the Newton correction. We used modified Gram–Schmidt orthogonalization to compute a QR factorization on the GPU in extended precision. This meant that once the GPU had evaluated the polynomials and their Jacobian, the data could stay there for the linear solve.</p>
             <p class="links">
-              <a href="https://doi.org/10.1145/1837210.1837230" aria-describedby="multicore">PASCO paper</a>
-              <a href="https://homepages.math.uic.edu/~jan/mtphc.pdf" aria-describedby="multicore">Full text (PDF)</a>
+              <a href="https://doi.org/10.1109/IPDPSW.2013.189" aria-describedby="gpu-orthogonalization">IEEE paper</a>
+              <a href="https://homepages.math.uic.edu/~jan/GPUmgs_revised.pdf" aria-describedby="gpu-orthogonalization">Full text (PDF)</a>
             </p>
           </div>
         </li>
       </ul>
     </section>
 
-    <section aria-labelledby="doctoral-dissertation">
-      <h2 id="doctoral-dissertation">Doctoral dissertation</h2>
-      <div class="dissertation">
-        <time class="year" datetime="2012">2012</time>
-        <div>
-          <h3>Using Parallelism to Compensate for Extended Precision in Path Tracking for Polynomial System Solving</h3>
-          <p class="metadata">Genady Yoffe · University of Illinois at Chicago · Adviser: Jan Verschelde</p>
-          <p class="summary">The dissertation brings together the work from the 2010 PASCO paper, the 2011 preprint, and the 2012 GPU polynomial evaluation paper. The GPU orthogonalization work followed in 2013.</p>
-          <p class="links"><a href="https://homepages.math.uic.edu/~jan/Students/genady_thesis.pdf">Dissertation (PDF)</a></p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer><a href="../">Back to homepage</a></footer>
