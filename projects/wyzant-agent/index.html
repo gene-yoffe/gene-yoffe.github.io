@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gene-yoffe.github.io/projects/wyzant-agent/">
+<meta name="description" content="An NLP-driven AI agent for discovering, evaluating and responding to tutoring opportunities on Wyzant.">
+<title>Wyzant Tutoring Opportunity Agent | Gene Yoffe</title>
+<style>
+:root{color-scheme:light;--ink:#182b35;--muted:#52626c;--accent:#185b70;--line:#dce2e1;--paper:#f7f7f4;--soft:#eaf1f1;--white:#fff;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0 auto;max-width:1280px;padding:0 clamp(20px,6vw,76px);background:var(--paper);color:var(--ink);font:1rem/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.22em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.site-header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:24px 0}.site-header{border-bottom:1px solid var(--line)}.site-header a{font-size:.95rem;font-weight:650;text-decoration:none}.wordmark{color:var(--ink);letter-spacing:-.025em}
+.hero{padding:clamp(42px,6vw,76px) 0 39px;max-width:980px}.category{color:var(--accent);font-size:.95rem;font-weight:650;letter-spacing:.015em;margin:0 0 13px}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}h1{margin:0 0 22px;font-size:clamp(2.65rem,6.3vw,5.2rem);letter-spacing:-.052em;max-width:21ch;text-wrap:balance}h2{font-size:clamp(1.9rem,3.8vw,2.65rem);letter-spacing:-.035em;margin:0 0 20px}h3{font-size:1.65rem;letter-spacing:-.025em;margin:0 0 12px}p{margin:0 0 17px}.lead{font-size:clamp(1.125rem,2.2vw,1.32rem);line-height:1.6;max-width:75ch}.credit{font-size:.95rem;color:var(--muted);margin:22px 0 0}
+section{border-top:1px solid var(--line);padding:clamp(32px,4.8vw,52px) 0}.copy{max-width:81ch}.section-intro{max-width:81ch}.section-intro p:last-child{margin-bottom:0}.subnav{display:flex;flex-wrap:wrap;gap:12px 27px;padding:0 0 24px;font-size:.95rem}.subnav a{font-weight:600;text-decoration:none}.subnav a:hover,.site-header a:hover{text-decoration:underline}
+.architecture{margin:27px 0 0;padding:25px;background:#fff;border:1px solid var(--line);border-radius:3px}.model-band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:17px 22px;background:var(--soft);border:1px solid #c3d7d8;border-radius:4px}.model-band strong{display:block;font-size:1.13rem;line-height:1.4;color:var(--accent)}.model-band p{margin:3px 0 0;color:var(--muted);font-size:.94rem}.resident{font-size:.92rem;color:var(--accent);font-weight:650;white-space:normal;text-align:right;max-width:17ch}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:31px 0 18px;position:relative}.node{min-height:144px;border:1px solid #dce2e1;border-radius:4px;padding:14px 12px 12px;position:relative;display:flex;flex-direction:column;justify-content:center;background:#fafbf9}.node:not(:last-child)::after{content:"";position:absolute;right:-23px;top:50%;width:22px;height:1px;background:#a4b5ba}.node:not(:last-child)::before{content:"";position:absolute;right:-23px;top:calc(50% - 3px);border:4px solid transparent;border-left-color:#a4b5ba;border-right:0;z-index:1}.node.model{background:#eaf1f1;border-color:#a9c8cc}.node.model::before{right:-23px}.node .detail{font-size:.86rem;color:var(--muted);line-height:1.4;margin:7px 0 0}.node .call{display:block;color:var(--accent);font-weight:700;font-size:.79rem;margin:0 0 7px}.node strong{font-size:1rem;font-weight:650;line-height:1.35}.node .branch{margin-top:9px;color:var(--accent);font-size:.84rem;font-weight:600;line-height:1.3}.node.decision{border-color:#b3c4ca}.shared-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;height:0;position:relative}.shared-links .connector{position:absolute;top:0;height:31px;width:1px;border-left:1px dashed #7eabb4}.shared-links .one{left:calc((100% - 88px)/5*1.5 + 22px)}.shared-links .two{left:calc((100% - 88px)/5*3.5 + 66px)}.log{border-top:1px solid #dfe5e5;background:#f5f7f7;padding:15px 17px;display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;line-height:1.5}.log strong{font-size:1rem;color:var(--accent)}.log span{font-size:.9rem;color:var(--muted)}figure{margin:0}figcaption{font-size:.94rem;color:var(--muted);margin:14px 0 0;max-width:85ch}
+.components{display:grid;grid-template-columns:1fr 1fr;gap:46px;margin:24px 0 0}.component{border-top:2px solid #8ab1b9;padding-top:22px}.component p{color:#374852;max-width:61ch}.future-link{display:inline-flex;align-items:baseline;gap:10px;color:var(--accent);font-weight:650;font-size:.95rem}.future-link span{color:var(--muted);font-size:.85rem;font-weight:400}.tech{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0 0;list-style:none;padding:0}.tech li{border:1px solid var(--line);background:#fafaf8;color:#3b5661;padding:4px 10px;border-radius:3px;font-size:.88rem}
+footer{border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);margin-top:12px}footer a{text-decoration:none}
+@media(max-width:900px){.architecture{padding:20px}.flow{gap:14px}.node{padding:12px 9px}.node:not(:last-child)::after{width:14px;right:-15px}.node:not(:last-child)::before{right:-15px}.shared-links{gap:14px}.shared-links .one{left:calc((100% - 56px)/5*1.5 + 14px)}.shared-links .two{left:calc((100% - 56px)/5*3.5 + 42px)}}
+@media(max-width:700px){body{padding:0 22px}.hero{padding-top:42px}.components{grid-template-columns:1fr;gap:28px}.architecture{padding:15px}.model-band{display:block;padding:15px}.resident{text-align:left;max-width:none;margin-top:8px;display:block}.shared-links{display:none}.flow{display:flex;flex-direction:column;gap:20px;margin-top:20px}.node{min-height:auto;padding:15px}.node:not(:last-child)::after{top:auto;bottom:-21px;width:1px;height:20px;right:auto;left:50%}.node:not(:last-child)::before{top:auto;bottom:-21px;right:auto;left:calc(50% - 3px);border:4px solid transparent;border-top-color:#a4b5ba;border-bottom:0}.log{display:block}.log span{display:block;margin-top:3px}.subnav{gap:10px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{max-width:none;background:white;padding:0}.site-header,.subnav,footer{display:none}.hero{padding:12px 0}h1{font-size:36pt}.architecture,.component{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="https://gene-yoffe.github.io/">Gene Yoffe</a><a href="https://gene-yoffe.github.io/#data-science">Data Science &amp; AI Projects</a></header>
+<main>
+<article>
+<header class="hero">
+<p class="category">AI Engineering · Natural Language Processing</p>
+<h1>Wyzant Tutoring Opportunity Agent</h1>
+<p class="lead">An AI agent that discovers tutoring opportunities, evaluates their conversion potential, and generates personalized applications within a time-sensitive automated workflow.</p>
+<p class="credit">Genady Yoffe · 2026</p>
+</header>
+<nav class="subnav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#architecture">Agent architecture</a><a href="#modeling">Modeling components</a><a href="#execution">Execution and monitoring</a></nav>
+<section id="motivation">
+<h2>Motivation</h2>
+<div class="copy">
+<p>Online tutoring marketplaces such as Wyzant present an interesting automation problem. Tutors compete for time-sensitive opportunities, often having only a few minutes to discover a new request, evaluate its suitability, and submit a personalized application.</p>
+<p>Even timely applications do not necessarily lead to a response. Incoming requests vary considerably in their conversion potential, and much of the information needed to assess them is embedded in short, unstructured descriptions. Writing an effective application requires understanding the specifics of the request rather than simply responding with a generic template.</p>
+<p>The objective of this project was to develop an AI agent that handles this workflow by integrating NLP-based feature extraction, predictive conversion modeling, LLM fine-tuning, and rule-based decision-making within an automated execution pipeline.</p>
+</div>
+</section>
+<section id="architecture">
+<h2>Agent architecture</h2>
+<div class="section-intro">
+<p>Latency is an important architectural consideration. A single locally deployed Gemma 3 12B model handles both structured information extraction and application generation. The model was fine-tuned specifically for the generation task while retaining the ability to extract the information required by the conversion model.</p>
+<p>The model is kept resident in GPU memory between incoming opportunities. Reusing the same model for both inference tasks avoids repeated model loading and switching during the workflow.</p>
+</div>
+<figure>
+<div class="architecture" aria-label="Pipeline using one resident Gemma model for information extraction and generation">
+<div class="model-band"><div><strong>Fine-tuned Gemma 3 12B</strong><p>Local inference through Ollama · one model for two NLP tasks</p></div><span class="resident">Resident in GPU memory</span></div>
+<div class="shared-links" aria-hidden="true"><span class="connector one"></span><span class="connector two"></span></div>
+<div class="flow">
+<div class="node"><strong>Discover &amp; verify</strong><p class="detail">Wyzant listings<br>Browser automation</p></div>
+<div class="node model"><span class="call">LLM call 1</span><strong>Extract information</strong><p class="detail">Structured attributes for feature engineering</p></div>
+<div class="node decision"><strong>Evaluate &amp; decide</strong><p class="detail">Conversion model + eligibility rules</p><span class="branch">Apply or skip</span></div>
+<div class="node model"><span class="call">LLM call 2</span><strong>Generate application</strong><p class="detail">Personalized reply, if selected</p></div>
+<div class="node"><strong>Review or submit</strong><p class="detail">Rule-based hourly offer and outcome verification</p></div>
+</div>
+<div class="log"><strong>SQLite</strong><span>Persistent opportunity records · model scores · decisions · submission outcomes</span></div>
+</div>
+<figcaption>For eligible opportunities, the conversion estimate and operational rules determine whether the agent proceeds to the second LLM call. Skipped opportunities are recorded without generating a reply.</figcaption>
+</figure>
+</section>
+<section id="modeling">
+<h2>Two modeling components</h2>
+<div class="components">
+<div class="component">
+<h3>Application conversion model</h3>
+<p>Responding to every incoming request is neither practical nor necessarily productive. The conversion model estimates the probability of receiving a response to an application, using patterns learned from historical application outcomes.</p>
+<p>One of the main challenges is feature engineering from unstructured text. The LLM extracts structured attributes from the request, which are combined with programmatically derived features and passed to a logistic regression model. The resulting score informs the decision policy alongside explicit operational constraints.</p>
+<div class="future-link">Conversion model — technical details <span>In preparation</span></div>
+</div>
+<div class="component">
+<h3>Personalized application generation</h3>
+<p>General-purpose language models often produce verbose, overly formal, or generic applications. Prompt engineering alone has limitations when a particular tone and response structure need to be reproduced consistently.</p>
+<p>I fine-tuned Google's Gemma 3 12B instruction-tuned model using a custom dataset of tutoring requests and manually refined target responses. The objective was to generate concise, natural applications that address the student's specific academic needs and facilitate further communication.</p>
+<div class="future-link">LLM fine-tuning — technical details <span>In preparation</span></div>
+</div>
+</div>
+</section>
+<section id="execution">
+<h2>Execution and monitoring</h2>
+<div class="copy">
+<p>The agent monitors online and local listings independently, verifies the availability of newly discovered opportunities, and maintains persistent records to prevent duplicate processing.</p>
+<p>Selected applications can be presented for human review or submitted automatically, with the hourly offer determined by explicit pricing rules. Submission attempts are recorded and their outcomes verified. The collected data provides traceability and a basis for further refinement of the models and decision policies.</p>
+</div>
+<ul class="tech" aria-label="Technology stack"><li>Python</li><li>Playwright</li><li>SQLite</li><li>Logistic regression</li><li>Gemma 3 12B</li><li>Ollama</li><li>LoRA</li><li>TRL</li></ul>
+</section>
+</article>
+</main>
+<footer><span>Genady Yoffe</span><a href="https://gene-yoffe.github.io/#data-science">Data Science &amp; AI Projects</a></footer>
+</body>
+</html>
+
